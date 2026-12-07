@@ -29,7 +29,7 @@ Validation loss (cross-entropy per character) on 2 held-out songs. The model was
 
 ## What I learned
 
-<2-3 sentences in your own words: for example what overfitting looked like in the loss curves, what the hidden state does, and what surprised you.>
+-----
 
 ## Limitations
 
