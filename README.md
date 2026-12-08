@@ -50,3 +50,23 @@ python -m pip install torch pandas ipykernel
 ```
 
 Then run the notebooks in order: `01_data`, `02_ngram_baseline`, `03_mlp`, `04_rnn`, `05_lstm`.
+
+## Results
+
+Validation loss (cross-entropy per character) on the same 2 held-out songs in every experiment. Values are the best validation loss seen during training.
+
+| Model | 12 songs (10 train) | 20 songs (18 train) |
+|---|---|---|
+| Random guess | 4.09 | 4.13 |
+| Counting baseline (character pairs) | 2.56 | 2.52 |
+| RNN (hidden size 64) | 2.18 | 2.05 |
+| LSTM (hidden size 64) | 2.08 | 1.91 |
+| LSTM + dropout 0.3 | 2.09 | 1.94 |
+
+- More data helped the neural models much more than the counting baseline (LSTM: 2.08 to 1.91, baseline: 2.56 to 2.52).
+- LSTM beat the RNN in both experiments (by about 0.1-0.14), so I consider this difference real.
+- Dropout slowed down overfitting with 12 songs, but made no measurable difference with 20 songs.
+- With 12 songs, validation loss started rising after about 1000-1500 steps. With 20 songs the curve is much flatter.
+- Generated text: lower temperature (0.5-0.7) gives more real words, but the text is still not meaningful.
+
+All numbers come from a single training run (seed 42) and only 2 validation songs, so differences of about 0.05 are within noise.
